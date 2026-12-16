@@ -10,9 +10,10 @@ const modelSnapshot = {
     MiniMax: { color: "#9e4271", shape: "triangle", pricing: "https://platform.minimax.io/docs/guides/pricing-paygo" },
     Kimi: { color: "#516824", shape: "diamond", pricing: "https://platform.kimi.ai/docs/pricing/chat" },
     "Z AI": { color: "#795213", shape: "square", pricing: "https://docs.z.ai/guides/overview/pricing" },
+    Perplexity: { color: "#176878", shape: "hexagon", pricing: "https://docs.perplexity.ai/docs/agent-api/models#perplexity" },
   },
-  // Slugs link directly to the measured AA configuration. Task cost is from
-  // the Intelligence Index; agent/harness results are sourced separately.
+  // Slugs identify the measured AA configuration unless a source is supplied.
+  // Task cost is from the Intelligence Index, not the coding-agent benchmark.
   models: [
     { slug: "claude-fable-5-2", name: "Claude Fable 5.2", provider: "Anthropic", released: "2026-11-09", effort: "Max · Default Fallback", score: 65, input: 8, output: 40, task: 26.54, label: [-15, -12, "end"] },
     { slug: "gpt-6-3-astra", name: "GPT-6.3 Astra", provider: "OpenAI", released: "2026-12-11", effort: "Max", score: 64, input: 8, output: 40, task: 6.13, label: [-15, 17, "end"] },
@@ -34,5 +35,6 @@ const modelSnapshot = {
     { slug: "muse-ember-1-1", name: "Muse Ember 1.1", provider: "Meta", released: "2026-12-08", effort: "Max", score: 41, input: 0.07, output: 0.35, task: 0.0773, label: [12, -11, "start"] },
     { slug: "claude-haiku-5-5", name: "Claude Haiku 5.5", provider: "Anthropic", released: "2026-10-07", effort: "Max", score: 37, input: 0.1, output: 0.5, task: 1.87, note: "A higher price applies above 100K input tokens." },
     { slug: "gpt-6-luna", name: "GPT-6 Luna", provider: "OpenAI", released: "2026-09-22", effort: "Max", score: 28, input: 0.1, output: 0.5, task: 0.20 },
+    { slug: "hydra-1-flash", name: "Perplexity Hydra 1 Flash", provider: "Perplexity", released: "2026-12-16", effort: null, score: null, input: 0.15, output: 0.5, task: null, source: "https://docs.perplexity.ai/docs/resources/changelog#december-2026-3" },
   ],
 };

@@ -20,7 +20,7 @@ let selection = [];
 
 const money = (value) => Number.isFinite(value) ? usd.format(value) : "—";
 const formatDate = (value) => value ? date.format(new Date(`${value}T00:00:00Z`)) : "—";
-const benchmarkUrl = (model) => `https://artificialanalysis.ai/models/${model.slug}`;
+const modelUrl = (model) => model.source ?? `https://artificialanalysis.ai/models/${model.slug}`;
 
 function html(tag, content) {
   const node = document.createElement(tag);
@@ -64,7 +64,7 @@ function showSelection(group) {
   for (const model of group) {
     const item = html("p", "");
     item.append(
-      link(model.name, benchmarkUrl(model)),
+      link(model.name, modelUrl(model)),
       ` · ${model.effort} · AA ${model.score} · ${money(model.output)} / 1M output · ${money(model.task)} / AA task · `,
       link("Pricing", providers[model.provider].pricing),
       model.note ? ` — ${model.note}` : "",
@@ -226,7 +226,7 @@ function renderTable(visible) {
     row.dataset.model = model.slug;
     const name = html("th", "");
     name.scope = "row";
-    name.append(link(model.name, benchmarkUrl(model)));
+    name.append(link(model.name, modelUrl(model)));
     if (model.superseded) {
       const tag = html("span", "Superseded");
       tag.className = "tag";

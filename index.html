@@ -27,7 +27,7 @@
       <p class="eyebrow"><span lang="ja">金額 × 総合性能</span> <span aria-hidden="true">/</span> Engineering decision guide</p>
       <h1 id="title">Pick the right model<br>for the work.</h1>
       <p class="intro">A practical shortlist for a dev lead: what to use daily, when to pay for a stronger model, and how to compare coding with analysis.</p>
-      <p class="stamp"><span class="status-dot" aria-hidden="true"></span> Sources checked <time id="checked-date" datetime="2026-12-17">December 17, 2026</time><span class="divider" aria-hidden="true">/</span><span id="model-count">20 models</span></p>
+      <p class="stamp"><span class="status-dot" aria-hidden="true"></span> Sources checked <time id="checked-date" datetime="2026-12-17">December 17, 2026</time><span class="divider" aria-hidden="true">/</span><span id="model-count">21 models</span></p>
     </section>
 
     <section class="picks" aria-label="Recommended starting points">
@@ -107,7 +107,7 @@
             <tbody id="model-rows"></tbody>
           </table>
         </div>
-        <p class="method"><strong id="index-version">AA Intelligence Index v5.0.2</strong> · One tested configuration per model. List prices are USD per million tokens, for standard requests with up to 100K input tokens; DeepSeek uses peak rates. AA’s measured task cost includes input, output and caching in its benchmark. The dashed line is an equal-weight fit on log price for the displayed data. “Superseded” flags an older generation retained from the original comparison.</p>
+        <p class="method"><strong id="index-version">AA Intelligence Index v5.0.2</strong> · One tested configuration per scored model. Models awaiting comparable results appear in the table only. List prices are USD per million tokens, for standard requests with up to 100K input tokens; DeepSeek uses peak rates. AA’s measured task cost includes input, output and caching in its benchmark. The dashed line is an equal-weight fit on log price for the displayed data. “Superseded” flags an older generation retained from the original comparison.</p>
       </div>
     </section>
 
@@ -141,6 +141,7 @@
       <aside class="callout">
         <strong>Measure cost per accepted PR.</strong>
         <p>Replay 10–20 recent tickets in the same harness with the same tools and time budget. Compare accepted fixes, test results, reviewer minutes, regressions and spend—including failed attempts. Use the cheaper model where its acceptance rate holds up.</p>
+        <p><a href="https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark">Requesty’s Go backend benchmark</a> is a reason to include DeepSeek Flash 1214 in that trial: it solved 113 of 129 tasks at $0.13 per solved task. That was one run on Requesty’s own codebase, and the headline includes four tasks flagged for possible answer leakage. The cost is per solved task in that run, separate from AA’s cost per attempted task above.</p>
       </aside>
     </section>
 
@@ -159,6 +160,10 @@
         <article><h3>High-stakes architecture decisions</h3><p>Get an independent critique from <strong>Claude Fable 5.2</strong> or <strong>Gemini 4 Neon</strong>. Fable led this shortlist’s general index at 65, but cost $26.54 per task versus Astra’s $6.13. Pay for the second pass when a wrong call is expensive to unwind.</p></article>
       </div>
       <aside class="callout">
+        <strong>Test a cheaper model on routine queries.</strong>
+        <p>In <a href="https://plotly.com/blog/deepseek-v4-1-flash-1214-plotly-data-analytics-bench/">Plotly’s DataAnalyticsBench</a>, DeepSeek Flash 1214 passed 39 of 43 questions for $0.31 for the full OpenRouter run. It caught all five statistics traps but found only two of five hidden patterns. Use it as a candidate for scoped data queries; validate anomaly investigations against the underlying data. Plotly ran each model once.</p>
+      </aside>
+      <aside class="callout">
         <strong>Use a reproducible decision template.</strong>
         <p>Ask for a recommendation, alternatives, citations to specific files or pages, assumptions, and a test or experiment for the biggest unknown. For proprietary inputs, evaluate on your approved tenant and factor its retention terms and rate limits into the choice.</p>
       </aside>
@@ -170,7 +175,10 @@
         <a class="source-link" href="https://artificialanalysis.ai/changelog">AA changelog ↗</a>
       </div>
       <ul class="release-list">
+        <li><time datetime="2026-12-16">Dec 16</time><p><a href="https://docs.perplexity.ai/docs/resources/changelog#december-2026-3">Perplexity Hydra 1 Flash</a> became available in Perplexity’s Agent and Orchestrator APIs. Standard rates are $0.15 input / $0.50 output per million; no comparable AA Intelligence Index result is available yet.</p></li>
+        <li><time datetime="2026-12-16">Dec 16</time><p><a href="https://dev.meta.ai/docs/muse-spark">Meta retired the Muse Spark 1.2 and 1.3 Contributor IDs</a> for Model API and Muse Code pay-as-you-go. The Standard IDs remain available at <a href="https://dev.meta.ai/docs/pricing-rate-limits#muse-spark-pricing">$1.25 input / $4.25 output per million</a>.</p></li>
         <li><time datetime="2026-12-16">Dec 16</time><p><a href="https://dev.meta.ai/docs/pricing-rate-limits#muse-ember-pricing">Muse Ember 1.1</a> moved to standard pricing after its launch promotion: $0.07 input / $0.35 output per million.</p></li>
+        <li><time datetime="2026-12-15">Dec 15</time><p><a href="https://aistudio.google.com/docs/models/gemini-decision-2">Gemini Decision 2</a> is available for classification and ranking at $0.10 per million input tokens, with no output charge. It returns scores for predefined choices, so it belongs in a different comparison from general coding and analysis models.</p></li>
         <li><time datetime="2026-12-15">Dec 15</time><p><a href="https://ai.google.dev/gemini-api/docs/deprecations">Gemini 4 Argon</a> requests from existing projects now route to Carbon. Carbon is the comparable active entry here.</p></li>
         <li><time datetime="2026-12-14">Dec 14</time><p><a href="https://api-docs.deepseek.com/news/news261214/">DeepSeek V4.1 Flash 1214</a> replaced the October version behind <code>deepseek-flash</code>; AA measured 41 general capability and 49 in DeepSeek’s coding harness.</p></li>
         <li><time datetime="2026-12-11">Dec 11</time><p><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence">GPT‑6.3 Astra</a> reached 64 at the same $8 input / $40 output standard rates as GPT‑6.2 Astra.</p></li>
