@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare AI model capability, pricing and coding-agent results to choose a model for software engineering and analysis.">
+  <title>AI Model Guide · Coding &amp; Analysis</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="models.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="wordmark" href="./">AI<span> / </span>Model Guide</a>
+      <nav aria-label="Sections">
+        <a href="#compare">Compare</a>
+        <a href="#coding">Coding</a>
+        <a href="#analysis">Analysis</a>
+        <a href="#updates">Updates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow"><span lang="ja">金額 × 総合性能</span> <span aria-hidden="true">/</span> Engineering decision guide</p>
+      <h1 id="title">Pick the right model<br>for the work.</h1>
+      <p class="intro">A practical shortlist for a dev lead: what to use daily, when to pay for a stronger model, and how to compare coding with analysis.</p>
+      <p class="stamp"><span class="status-dot" aria-hidden="true"></span> Sources checked <time id="checked-date" datetime="2026-12-17">December 17, 2026</time><span class="divider" aria-hidden="true">/</span><span id="model-count">20 models</span></p>
+    </section>
+
+    <section class="picks" aria-label="Recommended starting points">
+      <article class="pick" style="--accent: #216b9d">
+        <p class="eyebrow">01 / Daily implementation</p>
+        <h2>GPT‑6.2 Sol</h2>
+        <p>Start with Codex at High for routine fixes, tests and scoped refactors. Escalate when the task spans repos or the first patch misses the root cause.</p>
+        <a href="#coding">See coding results <span aria-hidden="true">↓</span></a>
+      </article>
+      <article class="pick" style="--accent: #216b9d">
+        <p class="eyebrow">02 / Hard implementation</p>
+        <h2>GPT‑6.3 Astra</h2>
+        <p>Use it for migrations, ambiguous bugs and long terminal sessions. Try High first; reserve Max for difficult failures where the added spend is justified.</p>
+        <a href="#coding">Compare agent setups <span aria-hidden="true">↓</span></a>
+      </article>
+      <article class="pick" style="--accent: #a64c24">
+        <p class="eyebrow">03 / Written analysis</p>
+        <h2>Claude Sonnet 5.5</h2>
+        <p>Start here for design docs, review notes and decision memos. Ask for citations, assumptions and counterarguments, then check the claims that drive the decision.</p>
+        <a href="#analysis">See analysis evidence <span aria-hidden="true">↓</span></a>
+      </article>
+      <article class="pick" style="--accent: #137766">
+        <p class="eyebrow">04 / Repo or evidence sweep</p>
+        <h2>Gemini 4 Neon</h2>
+        <p>Try it for repo Q&amp;A and large evidence bundles. For high-volume, low-risk work, benchmark DeepSeek Flash 1214 and Muse Ember 1.1 on your own tasks.</p>
+        <a href="#compare">Compare price and score <span aria-hidden="true">↓</span></a>
+      </article>
+    </section>
+
+    <section class="panel" id="compare" aria-labelledby="compare-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">01 / Model comparison</p>
+          <h2 id="compare-title">Price × general capability</h2>
+          <p>Further left is cheaper; higher is a better Artificial Analysis Intelligence Index score.</p>
+        </div>
+        <a class="source-link" href="https://artificialanalysis.ai/leaderboards/models">AA leaderboard ↗</a>
+      </div>
+      <noscript><p>The interactive comparison requires JavaScript. The recommendations, coding results and analysis guidance below remain available.</p></noscript>
+      <div id="interactive-compare" hidden>
+        <div class="controls">
+          <label>Search models <input id="model-search" type="search" placeholder="e.g. Sol or DeepSeek"></label>
+          <label>Provider <select id="provider"><option value="">All providers</option></select></label>
+          <label>Chart price basis
+            <select id="metric">
+              <option value="output">API output price / 1M tokens</option>
+              <option value="task">Measured Intelligence Index cost / task</option>
+            </select>
+          </label>
+          <label class="check"><input id="trend" type="checkbox" checked> Show trend line</label>
+        </div>
+        <div id="legend" class="legend" aria-label="Provider colors"></div>
+        <div class="chart-scroll" tabindex="0" role="region" aria-label="Scrollable price and score plot">
+          <svg id="chart" viewBox="0 0 880 428" role="group" aria-labelledby="chart-title chart-desc"></svg>
+        </div>
+        <div id="point-detail" class="point-detail" aria-live="polite"></div>
+        <details class="cost-estimate">
+          <summary>Estimate the token bill for your workload</summary>
+          <p>Enter aggregate token counts across short-context requests. The estimate uses standard uncached rates and excludes tools, cache charges, taxes and long-context premiums. Include billed reasoning tokens in output.</p>
+          <div class="controls">
+            <label>Input tokens <input id="input-tokens" type="number" min="0" max="1000000000000" step="1" value="100000"></label>
+            <label>Output tokens <input id="output-tokens" type="number" min="0" max="1000000000000" step="1" value="10000"></label>
+          </div>
+        </details>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable model comparison table">
+          <table id="model-table">
+            <caption class="sr-only">Model comparison. Sort by selecting a column heading.</caption>
+            <thead><tr>
+              <th scope="col"><button data-sort="name">Model</button></th>
+              <th scope="col"><button data-sort="released">Released</button></th>
+              <th scope="col" aria-sort="descending"><button data-sort="score">AA score <span aria-hidden="true">↓</span></button></th>
+              <th scope="col"><button data-sort="input">Input / 1M</button></th>
+              <th scope="col"><button data-sort="output">Output / 1M</button></th>
+              <th scope="col"><button data-sort="task">AA cost / task</button></th>
+              <th scope="col"><button data-sort="estimate">Your estimate</button></th>
+            </tr></thead>
+            <tbody id="model-rows"></tbody>
+          </table>
+        </div>
+        <p class="method"><strong id="index-version">AA Intelligence Index v5.0.2</strong> · One tested configuration per model. List prices are USD per million tokens, for standard requests with up to 100K input tokens; DeepSeek uses peak rates. AA’s measured task cost includes input, output and caching in its benchmark. The dashed line is an equal-weight fit on log price for the displayed data. “Superseded” flags an older generation retained from the original comparison.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="coding" aria-labelledby="coding-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 / Coding</p>
+          <h2 id="coding-title">Choose the model and the tool together</h2>
+          <p>These scores are for specific model + agent setups. The agent’s tools, prompts and context handling can change both the result and the bill.</p>
+        </div>
+        <a class="source-link" href="https://artificialanalysis.ai/agents/coding-agents">Coding Agent Index v2.1 ↗</a>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable coding-agent comparisons">
+        <table>
+          <caption class="sr-only">Selected Artificial Analysis Coding Agent Index v2.1 results</caption>
+          <thead><tr><th scope="col">Agent + model</th><th scope="col">Index</th><th scope="col">FrontierCode</th><th scope="col">Terminal-Bench</th><th scope="col">Repo Q&amp;A</th><th scope="col">Cost / task</th><th scope="col">Time / task</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-copilot-cli">GitHub Copilot · Copilot Fusion</a><small>Max · multi-model routing</small></th><td>60</td><td>46</td><td>71</td><td>63</td><td>$4.13</td><td>29.8m</td></tr>
+            <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-claude-code">Antigravity CLI · Gemini 4 Neon</a><small>Xhigh</small></th><td>59</td><td>43</td><td>65</td><td>68</td><td>$6.86</td><td>30.5m</td></tr>
+            <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-claude-code">Claude Code · Claude Fable 5.2</a><small>Xhigh · Default Fallback</small></th><td>58</td><td>49</td><td>64</td><td>62</td><td>$15.47</td><td>53.3m</td></tr>
+            <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-deepseek-harness">Codex · GPT‑6.3 Astra</a><small>Max</small></th><td>55</td><td>45</td><td>66</td><td>55</td><td>$6.20</td><td>22.7m</td></tr>
+            <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-deepseek-harness">Codex · GPT‑6.3 Astra</a><small>High</small></th><td>54</td><td>44</td><td>67</td><td>50</td><td>$2.15</td><td>10.5m</td></tr>
+            <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-kimi-code-cli">Codex · GPT‑6.2 Sol</a><small>Xhigh</small></th><td>50</td><td>40</td><td>58</td><td>51</td><td>$0.90</td><td>12.6m</td></tr>
+            <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-deepseek-harness">DeepSeek Harness · V4.1 Flash 1214</a><small>Max</small></th><td>49</td><td>29</td><td>54</td><td>63</td><td>$0.43</td><td>19.4m</td></tr>
+            <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-kimi-code-cli">Kimi Code CLI · Kimi K3.1 Pro</a><small>Max</small></th><td>49</td><td>22</td><td>67</td><td>57</td><td>$2.94</td><td>41.8m</td></tr>
+            <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-kimi-code-cli">Codex · GPT‑6.2 Sol</a><small>High</small></th><td>47</td><td>38</td><td>54</td><td>51</td><td>$0.76</td><td>10.6m</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="method">Selected setups, not a complete ranking. FrontierCode-AA 2.0 emphasizes repository implementation; Terminal-Bench 4.1 tests terminal tasks; Repo Q&amp;A is SWE-Atlas-QnA-AA. Costs are benchmark API averages, not subscription credits or forecasts for your codebase.</p>
+      <aside class="callout">
+        <strong>Measure cost per accepted PR.</strong>
+        <p>Replay 10–20 recent tickets in the same harness with the same tools and time budget. Compare accepted fixes, test results, reviewer minutes, regressions and spend—including failed attempts. Use the cheaper model where its acceptance rate holds up.</p>
+      </aside>
+    </section>
+
+    <section class="panel" id="analysis" aria-labelledby="analysis-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">03 / Analysis</p>
+          <h2 id="analysis-title">Pick by the deliverable</h2>
+          <p>General capability, document reasoning and the quality of a finished memo measure different things.</p>
+        </div>
+        <a class="source-link" href="https://artificialanalysis.ai/evaluations/aa-briefcase">AA‑Briefcase v1.1 ↗</a>
+      </div>
+      <div class="analysis-grid">
+        <article><h3>Design docs and stakeholder memos</h3><p><strong>Claude Sonnet 5.5 (Max)</strong> is a strong first pass. It posted <strong>1,805 Elo</strong> on AA‑Briefcase, which scores analytical quality, presentation and rubric performance. Its $10.02 Intelligence Index task cost shows why a $10 output rate alone can mislead.</p></article>
+        <article><h3>Technical investigations with tools</h3><p><strong>GPT‑6.3 Astra (Max)</strong> scored <strong>83%</strong> on AA’s Terminal-Bench-Science. Use it for investigations that combine code, reproducible experiments and source evidence. Ask for commands, observations and what would disprove the conclusion.</p></article>
+        <article><h3>High-stakes architecture decisions</h3><p>Get an independent critique from <strong>Claude Fable 5.2</strong> or <strong>Gemini 4 Neon</strong>. Fable led this shortlist’s general index at 65, but cost $26.54 per task versus Astra’s $6.13. Pay for the second pass when a wrong call is expensive to unwind.</p></article>
+      </div>
+      <aside class="callout">
+        <strong>Use a reproducible decision template.</strong>
+        <p>Ask for a recommendation, alternatives, citations to specific files or pages, assumptions, and a test or experiment for the biggest unknown. For proprietary inputs, evaluate on your approved tenant and factor its retention terms and rate limits into the choice.</p>
+      </aside>
+    </section>
+
+    <section class="panel" id="updates" aria-labelledby="updates-title">
+      <div class="section-head">
+        <div><p class="eyebrow">04 / Release watch</p><h2 id="updates-title">What’s new</h2></div>
+        <a class="source-link" href="https://artificialanalysis.ai/changelog">AA changelog ↗</a>
+      </div>
+      <ul class="release-list">
+        <li><time datetime="2026-12-16">Dec 16</time><p><a href="https://dev.meta.ai/docs/pricing-rate-limits#muse-ember-pricing">Muse Ember 1.1</a> moved to standard pricing after its launch promotion: $0.07 input / $0.35 output per million.</p></li>
+        <li><time datetime="2026-12-15">Dec 15</time><p><a href="https://ai.google.dev/gemini-api/docs/deprecations">Gemini 4 Argon</a> requests from existing projects now route to Carbon. Carbon is the comparable active entry here.</p></li>
+        <li><time datetime="2026-12-14">Dec 14</time><p><a href="https://api-docs.deepseek.com/news/news261214/">DeepSeek V4.1 Flash 1214</a> replaced the October version behind <code>deepseek-flash</code>; AA measured 41 general capability and 49 in DeepSeek’s coding harness.</p></li>
+        <li><time datetime="2026-12-11">Dec 11</time><p><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence">GPT‑6.3 Astra</a> reached 64 at the same $8 input / $40 output standard rates as GPT‑6.2 Astra.</p></li>
+      </ul>
+      <p class="method">Also reviewed: <a href="https://artificialanalysis.ai/models/nex-n3-flash-preview">Nex N3-Flash-Preview</a> and <a href="https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint">Beam 2.0 Pre‑RL</a>. Neither has a verified public API price in this snapshot, so neither is plotted.</p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Independent benchmark data · Prices linked to provider rate cards</span>
+    <a href="https://github.com/rickliky/ai-model-guide">Source &amp; history ↗</a>
+  </footer>
+</body>
+</html>

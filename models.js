@@ -1,0 +1,38 @@
+const modelSnapshot = {
+  checked: "2026-12-17",
+  indexVersion: "5.0.2",
+  providers: {
+    OpenAI: { color: "#216b9d", shape: "square", pricing: "https://developers.openai.com/api/docs/pricing.md" },
+    Anthropic: { color: "#a64c24", shape: "circle", pricing: "https://platform.claude.com/docs/en/about-claude/pricing" },
+    Google: { color: "#137766", shape: "diamond", pricing: "https://ai.google.dev/gemini-api/docs/pricing" },
+    DeepSeek: { color: "#5550a6", shape: "triangle", pricing: "https://api-docs.deepseek.com/quick_start/pricing/" },
+    Meta: { color: "#416079", shape: "hexagon", pricing: "https://dev.meta.ai/docs/pricing-rate-limits#muse-ember-pricing" },
+    MiniMax: { color: "#9e4271", shape: "triangle", pricing: "https://platform.minimax.io/docs/guides/pricing-paygo" },
+    Kimi: { color: "#516824", shape: "diamond", pricing: "https://platform.kimi.ai/docs/pricing/chat" },
+    "Z AI": { color: "#795213", shape: "square", pricing: "https://docs.z.ai/guides/overview/pricing" },
+  },
+  // Slugs link directly to the measured AA configuration. Task cost is from
+  // the Intelligence Index; agent/harness results are sourced separately.
+  models: [
+    { slug: "claude-fable-5-2", name: "Claude Fable 5.2", provider: "Anthropic", released: "2026-11-09", effort: "Max · Default Fallback", score: 65, input: 8, output: 40, task: 26.54, label: [-15, -12, "end"] },
+    { slug: "gpt-6-3-astra", name: "GPT-6.3 Astra", provider: "OpenAI", released: "2026-12-11", effort: "Max", score: 64, input: 8, output: 40, task: 6.13, label: [-15, 17, "end"] },
+    { slug: "gpt-6-2-astra", name: "GPT-6.2 Astra", provider: "OpenAI", released: "2026-11-17", effort: "Max", score: 62, input: 8, output: 40, task: 4, superseded: true },
+    { slug: "gemini-4-neon", name: "Gemini 4 Neon", provider: "Google", released: "2026-11-18", effort: "Xhigh", score: 62, input: 3, output: 15, task: 6.44, label: [-13, -11, "end"] },
+    { slug: "gemini-4-carbon", name: "Gemini 4 Carbon", provider: "Google", released: "2026-10-28", effort: "High", score: 60, input: 4, output: 20, task: 7.76 },
+    { slug: "claude-opus-5-5", name: "Claude Opus 5.5", provider: "Anthropic", released: "2026-09-22", effort: "Max · Default Fallback", score: 59, input: 4, output: 20, task: 10.04 },
+    { slug: "gpt-6-2-sol", name: "GPT-6.2 Sol", provider: "OpenAI", released: "2026-11-17", effort: "Max", score: 57, input: 2, output: 10, task: 1.01, label: [-14, -12, "end"] },
+    { slug: "gpt-6-astra", name: "GPT-6 Astra", provider: "OpenAI", released: "2026-09-03", effort: "Max", score: 57, input: 10, output: 50, task: 7.09, superseded: true },
+    { slug: "claude-sonnet-5-5", name: "Claude Sonnet 5.5", provider: "Anthropic", released: "2026-09-28", effort: "Max · Default Fallback", score: 55, input: 2, output: 10, task: 10.02, label: [14, 21, "start"] },
+    { slug: "gpt-6-1-sol", name: "GPT-6.1 Sol", provider: "OpenAI", released: "2026-09-29", effort: "Max", score: 55, input: 2, output: 10, task: 1.46, superseded: true },
+    { slug: "gemini-4-hydrogen", name: "Gemini 4 Hydrogen", provider: "Google", released: "2026-11-12", effort: "Xhigh", score: 54, input: 1.5, output: 7.5, task: 3.16 },
+    { slug: "gpt-6-1-terra", name: "GPT-6.1 Terra", provider: "OpenAI", released: "2026-10-26", effort: "Max", score: 51, input: 1, output: 5, task: 0.96 },
+    { slug: "minimax-m4", name: "MiniMax-M4", provider: "MiniMax", released: "2026-12-03", effort: "Max", score: 47, input: 0.8, output: 3.1, task: 1.74, label: [-13, -9, "end"] },
+    { slug: "kimi-k3-1-pro", name: "Kimi K3.1 Pro", provider: "Kimi", released: "2026-10-23", effort: "AA tested config", score: 47, input: 2, output: 10, task: 3.68 },
+    { slug: "gpt-6-sol", name: "GPT-6 Sol", provider: "OpenAI", released: "2026-09-22", effort: "Max", score: 44, input: 2, output: 10, task: 3.28, superseded: true },
+    { slug: "glm-5-4", name: "GLM-5.4", provider: "Z AI", released: "2026-12-02", effort: "Max", score: 42, input: 1.4, output: 4.4, task: 5.08 },
+    { slug: "deepseek-v4-1-flash", name: "DeepSeek V4.1 Flash 1214", provider: "DeepSeek", released: "2026-12-14", effort: "Max", score: 41, input: 0.3, output: 1.2, task: 0.86, label: [12, 18, "start"], note: "Peak rates shown. Off-peak: $0.15 input / $0.60 output per million." },
+    { slug: "muse-ember-1-1", name: "Muse Ember 1.1", provider: "Meta", released: "2026-12-08", effort: "Max", score: 41, input: 0.07, output: 0.35, task: 0.0773, label: [12, -11, "start"] },
+    { slug: "claude-haiku-5-5", name: "Claude Haiku 5.5", provider: "Anthropic", released: "2026-10-07", effort: "Max", score: 37, input: 0.1, output: 0.5, task: 1.87, note: "A higher price applies above 100K input tokens." },
+    { slug: "gpt-6-luna", name: "GPT-6 Luna", provider: "OpenAI", released: "2026-09-22", effort: "Max", score: 28, input: 0.1, output: 0.5, task: 0.20 },
+  ],
+};
