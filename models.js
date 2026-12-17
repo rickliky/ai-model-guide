@@ -1,5 +1,5 @@
 const modelSnapshot = {
-  checked: "2026-12-17",
+  checked: "2026-12-18",
   indexVersion: "5.0.2",
   providers: {
     OpenAI: { color: "#216b9d", shape: "square", pricing: "https://developers.openai.com/api/docs/pricing.md" },
@@ -11,6 +11,7 @@ const modelSnapshot = {
     Kimi: { color: "#516824", shape: "diamond", pricing: "https://platform.kimi.ai/docs/pricing/chat" },
     "Z AI": { color: "#795213", shape: "square", pricing: "https://docs.z.ai/guides/overview/pricing" },
     Perplexity: { color: "#176878", shape: "hexagon", pricing: "https://docs.perplexity.ai/docs/agent-api/models#perplexity" },
+    Mistral: { color: "#964b0c", shape: "triangle", pricing: "https://docs.mistral.ai/inference/pricing" },
   },
   // Slugs identify the measured AA configuration unless a source is supplied.
   // Task cost is from the Intelligence Index, not the coding-agent benchmark.
@@ -33,7 +34,9 @@ const modelSnapshot = {
     { slug: "glm-5-4", name: "GLM-5.4", provider: "Z AI", released: "2026-12-02", effort: "Max", score: 42, input: 1.4, output: 4.4, task: 5.08 },
     { slug: "deepseek-v4-1-flash", name: "DeepSeek V4.1 Flash 1214", provider: "DeepSeek", released: "2026-12-14", effort: "Max", score: 41, input: 0.3, output: 1.2, task: 0.86, label: [12, 18, "start"], note: "Peak rates shown. Off-peak: $0.15 input / $0.60 output per million." },
     { slug: "muse-ember-1-1", name: "Muse Ember 1.1", provider: "Meta", released: "2026-12-08", effort: "Max", score: 41, input: 0.07, output: 0.35, task: 0.0773, label: [12, -11, "start"] },
+    { slug: "mistral-5-0-flash", name: "Mistral 5 Flash", provider: "Mistral", released: "2026-12-17", effort: "Max · Preview", score: 40, input: 0.21, output: 0.60, task: 0.83 },
     { slug: "claude-haiku-5-5", name: "Claude Haiku 5.5", provider: "Anthropic", released: "2026-10-07", effort: "Max", score: 37, input: 0.1, output: 0.5, task: 1.87, note: "A higher price applies above 100K input tokens." },
+    { slug: "mistral-5-0-nano", name: "Mistral 5 Nano", provider: "Mistral", released: "2026-12-17", effort: "Max · Preview", score: 36, input: 0.105, output: 0.30, task: 0.48 },
     { slug: "gpt-6-luna", name: "GPT-6 Luna", provider: "OpenAI", released: "2026-09-22", effort: "Max", score: 28, input: 0.1, output: 0.5, task: 0.20 },
     { slug: "hydra-1-flash", name: "Perplexity Hydra 1 Flash", provider: "Perplexity", released: "2026-12-16", effort: null, score: null, input: 0.15, output: 0.5, task: null, source: "https://docs.perplexity.ai/docs/resources/changelog#december-2026-3" },
   ],

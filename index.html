@@ -27,7 +27,7 @@
       <p class="eyebrow"><span lang="ja">金額 × 総合性能</span> <span aria-hidden="true">/</span> Engineering decision guide</p>
       <h1 id="title">Pick the right model<br>for the work.</h1>
       <p class="intro">A practical shortlist for a dev lead: what to use daily, when to pay for a stronger model, and how to compare coding with analysis.</p>
-      <p class="stamp"><span class="status-dot" aria-hidden="true"></span> Sources checked <time id="checked-date" datetime="2026-12-17">December 17, 2026</time><span class="divider" aria-hidden="true">/</span><span id="model-count">21 models</span></p>
+      <p class="stamp"><span class="status-dot" aria-hidden="true"></span> Sources checked <time id="checked-date" datetime="2026-12-18">December 18, 2026</time><span class="divider" aria-hidden="true">/</span><span id="model-count">23 models</span></p>
     </section>
 
     <section class="picks" aria-label="Recommended starting points">
@@ -126,6 +126,7 @@
           <thead><tr><th scope="col">Agent + model</th><th scope="col">Index</th><th scope="col">FrontierCode</th><th scope="col">Terminal-Bench</th><th scope="col">Repo Q&amp;A</th><th scope="col">Cost / task</th><th scope="col">Time / task</th></tr></thead>
           <tbody>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-copilot-cli">GitHub Copilot · Copilot Fusion</a><small>Max · multi-model routing</small></th><td>60</td><td>46</td><td>71</td><td>63</td><td>$4.13</td><td>29.8m</td></tr>
+            <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/perplexity-cli-vs-copilot-cli">Perplexity CLI · Gemini 4 Carbon + Claude Opus 5.5</a><small>Carbon High · Opus Max as critic</small></th><td>60</td><td>46</td><td>68</td><td>67</td><td>$10.92</td><td>58.7m</td></tr>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-claude-code">Antigravity CLI · Gemini 4 Neon</a><small>Xhigh</small></th><td>59</td><td>43</td><td>65</td><td>68</td><td>$6.86</td><td>30.5m</td></tr>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-claude-code">Claude Code · Claude Fable 5.2</a><small>Xhigh · Default Fallback</small></th><td>58</td><td>49</td><td>64</td><td>62</td><td>$15.47</td><td>53.3m</td></tr>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-deepseek-harness">Codex · GPT‑6.3 Astra</a><small>Max</small></th><td>55</td><td>45</td><td>66</td><td>55</td><td>$6.20</td><td>22.7m</td></tr>
@@ -134,6 +135,8 @@
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-deepseek-harness">DeepSeek Harness · V4.1 Flash 1214</a><small>Max</small></th><td>49</td><td>29</td><td>54</td><td>63</td><td>$0.43</td><td>19.4m</td></tr>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-kimi-code-cli">Kimi Code CLI · Kimi K3.1 Pro</a><small>Max</small></th><td>49</td><td>22</td><td>67</td><td>57</td><td>$2.94</td><td>41.8m</td></tr>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-kimi-code-cli">Codex · GPT‑6.2 Sol</a><small>High</small></th><td>47</td><td>38</td><td>54</td><td>51</td><td>$0.76</td><td>10.6m</td></tr>
+            <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-mistral-vibe">Mistral Vibe · Mistral 5 Flash</a><small>Max · Preview</small></th><td>43</td><td>25</td><td>47</td><td>58</td><td>$0.67</td><td>30.3m</td></tr>
+            <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-mistral-vibe">Mistral Vibe · Mistral 5 Nano</a><small>Max · Preview</small></th><td>31</td><td>19</td><td>26</td><td>48</td><td>$0.35</td><td>33.8m</td></tr>
           </tbody>
         </table>
       </div>
@@ -175,6 +178,8 @@
         <a class="source-link" href="https://artificialanalysis.ai/changelog">AA changelog ↗</a>
       </div>
       <ul class="release-list">
+        <li><time datetime="2026-12-17">Dec 17</time><p><a href="https://mistral.ai/news/mistral-5/">Mistral 5 Flash and Nano</a> launched in public API preview with open weights. <a href="https://artificialanalysis.ai/articles/mistral-5-flash-and-nano">Artificial Analysis</a> scored them 40 and 36 on the Intelligence Index. If self-hosting is a requirement, test Flash on your repo; use Nano for simpler high-volume tasks where its lower coding score is acceptable.</p></li>
+        <li><time datetime="2026-12-17">Dec 17</time><p><a href="https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index">Perplexity CLI</a> tied Copilot Fusion at 60 on the Coding Agent Index. Its Claude critic setup scored higher on repo Q&amp;A (67 vs. 63), while costing $10.92 per task versus $4.13.</p></li>
         <li><time datetime="2026-12-16">Dec 16</time><p><a href="https://docs.perplexity.ai/docs/resources/changelog#december-2026-3">Perplexity Hydra 1 Flash</a> became available in Perplexity’s Agent and Orchestrator APIs. Standard rates are $0.15 input / $0.50 output per million; no comparable AA Intelligence Index result is available yet.</p></li>
         <li><time datetime="2026-12-16">Dec 16</time><p><a href="https://dev.meta.ai/docs/muse-spark">Meta retired the Muse Spark 1.2 and 1.3 Contributor IDs</a> for Model API and Muse Code pay-as-you-go. The Standard IDs remain available at <a href="https://dev.meta.ai/docs/pricing-rate-limits#muse-spark-pricing">$1.25 input / $4.25 output per million</a>.</p></li>
         <li><time datetime="2026-12-16">Dec 16</time><p><a href="https://dev.meta.ai/docs/pricing-rate-limits#muse-ember-pricing">Muse Ember 1.1</a> moved to standard pricing after its launch promotion: $0.07 input / $0.35 output per million.</p></li>
