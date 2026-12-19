@@ -27,7 +27,7 @@
       <p class="eyebrow"><span lang="ja">金額 × 総合性能</span> <span aria-hidden="true">/</span> Engineering decision guide</p>
       <h1 id="title">Pick the right model<br>for the work.</h1>
       <p class="intro">A practical shortlist for a dev lead: what to use daily, when to pay for a stronger model, and how to compare coding with analysis.</p>
-      <p class="stamp"><span class="status-dot" aria-hidden="true"></span> Sources checked <time id="checked-date" datetime="2026-12-18">December 18, 2026</time><span class="divider" aria-hidden="true">/</span><span id="model-count">23 models</span></p>
+      <p class="stamp"><span class="status-dot" aria-hidden="true"></span> Sources checked <time id="checked-date" datetime="2026-12-20">December 20, 2026</time><span class="divider" aria-hidden="true">/</span><span id="model-count">27 models</span></p>
     </section>
 
     <section class="picks" aria-label="Recommended starting points">
@@ -52,7 +52,7 @@
       <article class="pick" style="--accent: #137766">
         <p class="eyebrow">04 / Repo or evidence sweep</p>
         <h2>Gemini 4 Neon</h2>
-        <p>Try it for repo Q&amp;A and large evidence bundles. For high-volume, low-risk work, benchmark DeepSeek Flash 1214 and Muse Ember 1.1 on your own tasks.</p>
+        <p>Try it for repo Q&amp;A and large evidence bundles. For high-volume work, compare Gemini Helium, DeepSeek Flash 1214 and Muse Ember 1.1 on your own tasks.</p>
         <a href="#compare">Compare price and score <span aria-hidden="true">↓</span></a>
       </article>
     </section>
@@ -107,7 +107,7 @@
             <tbody id="model-rows"></tbody>
           </table>
         </div>
-        <p class="method"><strong id="index-version">AA Intelligence Index v5.0.2</strong> · One tested configuration per scored model. Models awaiting comparable results appear in the table only. List prices are USD per million tokens, for standard requests with up to 100K input tokens; DeepSeek uses peak rates. AA’s measured task cost includes input, output and caching in its benchmark. The dashed line is an equal-weight fit on log price for the displayed data. “Superseded” flags an older generation retained from the original comparison.</p>
+        <p class="method"><strong id="index-version">AA Intelligence Index v5.1</strong> · One tested configuration per scored model. Models without a v5.1 score or the selected price metric appear only in the table for that view. List prices are USD per million tokens, for standard requests with up to 100K input tokens. DeepSeek uses peak rates; Muse Glimmer 1.5 uses DeepInfra’s hosted rates. AA’s measured task cost includes input, output and caching in its benchmark. The dashed line is an equal-weight fit on log price for the displayed data. “Superseded” flags an older model with a successor.</p>
       </div>
     </section>
 
@@ -132,6 +132,7 @@
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-deepseek-harness">Codex · GPT‑6.3 Astra</a><small>Max</small></th><td>55</td><td>45</td><td>66</td><td>55</td><td>$6.20</td><td>22.7m</td></tr>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-deepseek-harness">Codex · GPT‑6.3 Astra</a><small>High</small></th><td>54</td><td>44</td><td>67</td><td>50</td><td>$2.15</td><td>10.5m</td></tr>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-kimi-code-cli">Codex · GPT‑6.2 Sol</a><small>Xhigh</small></th><td>50</td><td>40</td><td>58</td><td>51</td><td>$0.90</td><td>12.6m</td></tr>
+            <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-codex">Antigravity CLI · Gemini Helium</a><small>Xhigh</small></th><td>50</td><td>40</td><td>60</td><td>51</td><td>$1.73</td><td>15.0m</td></tr>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-deepseek-harness">DeepSeek Harness · V4.1 Flash 1214</a><small>Max</small></th><td>49</td><td>29</td><td>54</td><td>63</td><td>$0.43</td><td>19.4m</td></tr>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-kimi-code-cli">Kimi Code CLI · Kimi K3.1 Pro</a><small>Max</small></th><td>49</td><td>22</td><td>67</td><td>57</td><td>$2.94</td><td>41.8m</td></tr>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-kimi-code-cli">Codex · GPT‑6.2 Sol</a><small>High</small></th><td>47</td><td>38</td><td>54</td><td>51</td><td>$0.76</td><td>10.6m</td></tr>
@@ -158,9 +159,9 @@
         <a class="source-link" href="https://artificialanalysis.ai/evaluations/aa-briefcase">AA‑Briefcase v1.1 ↗</a>
       </div>
       <div class="analysis-grid">
-        <article><h3>Design docs and stakeholder memos</h3><p><strong>Claude Sonnet 5.5 (Max)</strong> is a strong first pass. It posted <strong>1,805 Elo</strong> on AA‑Briefcase, which scores analytical quality, presentation and rubric performance. Its $10.02 Intelligence Index task cost shows why a $10 output rate alone can mislead.</p></article>
-        <article><h3>Technical investigations with tools</h3><p><strong>GPT‑6.3 Astra (Max)</strong> scored <strong>83%</strong> on AA’s Terminal-Bench-Science. Use it for investigations that combine code, reproducible experiments and source evidence. Ask for commands, observations and what would disprove the conclusion.</p></article>
-        <article><h3>High-stakes architecture decisions</h3><p>Get an independent critique from <strong>Claude Fable 5.2</strong> or <strong>Gemini 4 Neon</strong>. Fable led this shortlist’s general index at 65, but cost $26.54 per task versus Astra’s $6.13. Pay for the second pass when a wrong call is expensive to unwind.</p></article>
+        <article><h3>Design docs and stakeholder memos</h3><p><strong>Claude Sonnet 5.5 (Max)</strong> scored about <strong>1,800 Elo</strong> on AA‑Briefcase, which combines analytical quality, presentation and rubric performance. For a slide deck or visual report, also test <a href="https://artificialanalysis.ai/articles/gemini-helium">Gemini Helium (Xhigh)</a>, which led the presentation subscore in AA’s launch evaluation.</p></article>
+        <article><h3>Technical investigations with tools</h3><p><strong>GPT‑6.3 Astra (Max)</strong> scored <strong>83%</strong> on <a href="https://artificialanalysis.ai/models/comparisons/claude-sonnet-5-5-vs-gpt-6-3-astra">AA’s Terminal-Bench-Science</a>. Use it for investigations that combine code, reproducible experiments and source evidence. Ask for commands, observations and what would disprove the conclusion.</p></article>
+        <article><h3>High-stakes architecture decisions</h3><p>Get an independent critique from <strong>Claude Fable 5.2</strong> or <strong>Gemini 4 Neon</strong>. Fable leads this shortlist’s v5.1 index at 62, but costs $32.63 per benchmark task versus Astra’s $8.06. Pay for the second pass when a wrong call is expensive to unwind.</p></article>
       </div>
       <aside class="callout">
         <strong>Test a cheaper model on routine queries.</strong>
@@ -178,15 +179,20 @@
         <a class="source-link" href="https://artificialanalysis.ai/changelog">AA changelog ↗</a>
       </div>
       <ul class="release-list">
-        <li><time datetime="2026-12-17">Dec 17</time><p><a href="https://mistral.ai/news/mistral-5/">Mistral 5 Flash and Nano</a> launched in public API preview with open weights. <a href="https://artificialanalysis.ai/articles/mistral-5-flash-and-nano">Artificial Analysis</a> scored them 40 and 36 on the Intelligence Index. If self-hosting is a requirement, test Flash on your repo; use Nano for simpler high-volume tasks where its lower coding score is acceptable.</p></li>
+        <li><time datetime="2026-12-18">Dec 18</time><p><a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1">Artificial Analysis moved to Intelligence Index v5.1</a>, adding FrontierPhysics and updating AutomationBench-AA and GDP.pdf. The chart and task costs now use v5.1 throughout. Scores are about three points lower on average due to the benchmark revision.</p></li>
+        <li><time datetime="2026-12-18">Dec 18</time><p><a href="https://ai.google.dev/gemini-api/docs/changelog#12-18-2026">Gemini Helium</a> became generally available at the same $1.50 input / $7.50 output per million as Hydrogen. At Xhigh, <a href="https://artificialanalysis.ai/articles/gemini-helium">AA measured 55 vs. 50</a> for Hydrogen on v5.1. Hydrogen remains listed in the Gemini API.</p></li>
+        <li><time datetime="2026-12-18">Dec 18</time><p><a href="https://research.meta.ai/blog/muse-glimmer-1-5">Meta released Muse Glimmer 1.5</a>, an Apache 2.0 open-weight model for local coding and tool use. <a href="https://artificialanalysis.ai/models/muse-glimmer-1-5">AA scored it 31</a> at Xhigh. <a href="https://deepinfra.com/meta-models/Muse-Glimmer-1.5-30B">DeepInfra</a> lists $0.30 input / $1.20 output per million, and AA does not list a measured task cost.</p></li>
+        <li><time datetime="2026-12-18">Dec 18</time><p><a href="https://www.primeintellect.ai/blog/intellect-4">Prime Intellect released INTELLECT-4</a> for long-running agent work, with <a href="https://openrouter.ai/prime-intellect/intellect-4#providers">paid hosting</a> at $0.10 input / $0.40 output per million. <a href="https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/">NVIDIA released Nemotron-Labs Cascade-3</a> weights for coding, with no verified hosted price. Neither has a published AA v5.1 score in this snapshot.</p></li>
+        <li><time datetime="2026-12-18">Dec 18</time><p><a href="https://artificialanalysis.ai/articles/tinkerbench-aa">AA’s new TinkerBench-AA</a> measures how well an agent fine-tunes other models. GPT‑6.3 Astra (Max) leads the launch results at 30.5 Pareto Lift, ahead of Claude Fable 5.2 (Max) at 27.2. This is a separate ML engineering benchmark.</p></li>
+        <li><time datetime="2026-12-17">Dec 17</time><p><a href="https://mistral.ai/news/mistral-5/">Mistral 5 Flash and Nano</a> launched in public API preview with open weights. <a href="https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano">AA’s v5.1 scores</a> are 37 and 33, respectively. If self-hosting is a requirement, test Flash on your repo; use Nano for simpler high-volume tasks where its lower coding score is acceptable.</p></li>
         <li><time datetime="2026-12-17">Dec 17</time><p><a href="https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index">Perplexity CLI</a> tied Copilot Fusion at 60 on the Coding Agent Index. Its Claude critic setup scored higher on repo Q&amp;A (67 vs. 63), while costing $10.92 per task versus $4.13.</p></li>
         <li><time datetime="2026-12-16">Dec 16</time><p><a href="https://docs.perplexity.ai/docs/resources/changelog#december-2026-3">Perplexity Hydra 1 Flash</a> became available in Perplexity’s Agent and Orchestrator APIs. Standard rates are $0.15 input / $0.50 output per million; no comparable AA Intelligence Index result is available yet.</p></li>
         <li><time datetime="2026-12-16">Dec 16</time><p><a href="https://dev.meta.ai/docs/muse-spark">Meta retired the Muse Spark 1.2 and 1.3 Contributor IDs</a> for Model API and Muse Code pay-as-you-go. The Standard IDs remain available at <a href="https://dev.meta.ai/docs/pricing-rate-limits#muse-spark-pricing">$1.25 input / $4.25 output per million</a>.</p></li>
         <li><time datetime="2026-12-16">Dec 16</time><p><a href="https://dev.meta.ai/docs/pricing-rate-limits#muse-ember-pricing">Muse Ember 1.1</a> moved to standard pricing after its launch promotion: $0.07 input / $0.35 output per million.</p></li>
         <li><time datetime="2026-12-15">Dec 15</time><p><a href="https://aistudio.google.com/docs/models/gemini-decision-2">Gemini Decision 2</a> is available for classification and ranking at $0.10 per million input tokens, with no output charge. It returns scores for predefined choices, so it belongs in a different comparison from general coding and analysis models.</p></li>
         <li><time datetime="2026-12-15">Dec 15</time><p><a href="https://ai.google.dev/gemini-api/docs/deprecations">Gemini 4 Argon</a> requests from existing projects now route to Carbon. Carbon is the comparable active entry here.</p></li>
-        <li><time datetime="2026-12-14">Dec 14</time><p><a href="https://api-docs.deepseek.com/news/news261214/">DeepSeek V4.1 Flash 1214</a> replaced the October version behind <code>deepseek-flash</code>; AA measured 41 general capability and 49 in DeepSeek’s coding harness.</p></li>
-        <li><time datetime="2026-12-11">Dec 11</time><p><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence">GPT‑6.3 Astra</a> reached 64 at the same $8 input / $40 output standard rates as GPT‑6.2 Astra.</p></li>
+        <li><time datetime="2026-12-14">Dec 14</time><p><a href="https://api-docs.deepseek.com/news/news261214/">DeepSeek V4.1 Flash 1214</a> replaced the October version behind <code>deepseek-flash</code>. It scored 49 in <a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-deepseek-harness">DeepSeek’s coding harness</a>.</p></li>
+        <li><time datetime="2026-12-11">Dec 11</time><p><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence">GPT‑6.3 Astra</a> launched at the same $8 input / $40 output standard rates as GPT‑6.2 Astra.</p></li>
       </ul>
       <p class="method">Also reviewed: <a href="https://artificialanalysis.ai/models/nex-n3-flash-preview">Nex N3-Flash-Preview</a> and <a href="https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint">Beam 2.0 Pre‑RL</a>. Neither has a verified public API price in this snapshot, so neither is plotted.</p>
     </section>

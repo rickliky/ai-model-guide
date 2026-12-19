@@ -21,6 +21,7 @@ let selection = [];
 const money = (value) => Number.isFinite(value) ? usd.format(value) : "—";
 const formatDate = (value) => value ? date.format(new Date(`${value}T00:00:00Z`)) : "—";
 const modelUrl = (model) => model.source ?? `https://artificialanalysis.ai/models/${model.slug}`;
+const pricingUrl = (model) => model.pricing ?? providers[model.provider].pricing;
 
 function html(tag, content) {
   const node = document.createElement(tag);
@@ -65,8 +66,9 @@ function showSelection(group) {
     const item = html("p", "");
     item.append(
       link(model.name, modelUrl(model)),
-      ` · ${model.effort} · AA ${model.score} · ${money(model.output)} / 1M output · ${money(model.task)} / AA task · `,
-      link("Pricing", providers[model.provider].pricing),
+      ` · ${model.effort} · AA ${model.score} · ${money(model.output)} / 1M output · `,
+      model.task == null ? "AA task cost unavailable · " : `${money(model.task)} / AA task · `,
+      link("Pricing", pricingUrl(model)),
       model.note ? ` — ${model.note}` : "",
     );
     detail.append(item);
@@ -194,8 +196,15 @@ function renderChart(visible) {
 function estimate(model) {
   const input = inputTokens.valueAsNumber;
   const output = outputTokens.valueAsNumber;
-  if (!inputTokens.validity.valid || !outputTokens.validity.valid) return NaN;
+  if (!inputTokens.validity.valid || !outputTokens.validity.valid
+      || !Number.isFinite(model.input) || !Number.isFinite(model.output)) return NaN;
   return (input * model.input + output * model.output) / 1e6;
+}
+
+function priceCell(value, url) {
+  const cell = html("td", money(value));
+  if (url && Number.isFinite(value)) cell.replaceChildren(link(money(value), url));
+  return cell;
 }
 
 function renderTable(visible) {
@@ -232,13 +241,11 @@ function renderTable(visible) {
       tag.className = "tag";
       name.append(tag);
     }
-    name.append(html("small", `${model.provider} · ${model.effort || "Not yet measured"}`));
-    const input = html("td", "");
-    const output = html("td", "");
-    input.append(link(money(model.input), providers[model.provider].pricing));
-    output.append(link(money(model.output), providers[model.provider].pricing));
+    name.append(html("small", `${model.provider} · ${model.effort || `No AA v${indexVersion} result`}`));
+    const pricing = pricingUrl(model);
     row.append(name, html("td", formatDate(model.released)), html("td", model.score ?? "—"),
-      input, output, html("td", money(model.task)), html("td", money(estimate(model))));
+      priceCell(model.input, pricing), priceCell(model.output, pricing),
+      html("td", money(model.task)), html("td", money(estimate(model))));
     rows.append(row);
   }
   if (sorted.length === 0) {
