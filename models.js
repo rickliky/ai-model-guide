@@ -1,5 +1,5 @@
 const modelSnapshot = {
-  checked: "2026-12-20",
+  checked: "2026-12-21",
   indexVersion: "5.1",
   providers: {
     OpenAI: { color: "#216b9d", shape: "square", pricing: "https://developers.openai.com/api/docs/pricing.md" },
@@ -42,7 +42,7 @@ const modelSnapshot = {
     { slug: "gpt-6-astra", name: "GPT-6 Astra", provider: "OpenAI", released: "2026-09-03", effort: null, score: null, input: 10, output: 50, task: null, superseded: true },
     { slug: "gpt-6-1-sol", name: "GPT-6.1 Sol", provider: "OpenAI", released: "2026-09-29", effort: null, score: null, input: 2, output: 10, task: null, superseded: true },
     { slug: "gpt-6-sol", name: "GPT-6 Sol", provider: "OpenAI", released: "2026-09-22", effort: null, score: null, input: 2, output: 10, task: null, superseded: true },
-    { slug: "hydra-1-flash", name: "Perplexity Hydra 1 Flash", provider: "Perplexity", released: "2026-12-16", effort: null, score: null, input: 0.15, output: 0.5, task: null, source: "https://docs.perplexity.ai/docs/resources/changelog#december-2026-3" },
+    { slug: "hydra-1-flash", name: "Perplexity Hydra 1 Flash", provider: "Perplexity", released: "2026-12-16", effort: null, score: null, input: 0.15, output: 0.5, task: null, source: "https://docs.perplexity.ai/docs/resources/changelog#:~:text=Perplexity%20Hydra%201%20Flash%20on%20the%20Agent%20API%20and%20Orchestrator%20API" },
     { slug: "intellect-4", name: "INTELLECT-4", provider: "Prime Intellect", released: "2026-12-18", effort: null, score: null, input: 0.10, output: 0.40, task: null, source: "https://www.primeintellect.ai/blog/intellect-4" },
     { slug: "nemotron-labs-cascade-3", name: "Nemotron-Labs Cascade-3", provider: "NVIDIA", released: "2026-12-18", effort: null, score: null, input: null, output: null, task: null, source: "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/" },
   ],
