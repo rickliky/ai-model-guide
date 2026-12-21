@@ -27,7 +27,7 @@
       <p class="eyebrow"><span lang="ja">金額 × 総合性能</span> <span aria-hidden="true">/</span> Engineering decision guide</p>
       <h1 id="title">Pick the right model<br>for the work.</h1>
       <p class="intro">A practical shortlist for a dev lead: what to use daily, when to pay for a stronger model, and how to compare coding with analysis.</p>
-      <p class="stamp"><span class="status-dot" aria-hidden="true"></span> Sources checked <time id="checked-date" datetime="2026-12-21">December 21, 2026</time><span class="divider" aria-hidden="true">/</span><span id="model-count">27 models</span></p>
+      <p class="stamp"><span class="status-dot" aria-hidden="true"></span> Sources checked <time id="checked-date" datetime="2026-12-22">December 22, 2026</time><span class="divider" aria-hidden="true">/</span><span id="model-count">30 models</span></p>
     </section>
 
     <section class="picks" aria-label="Recommended starting points">
@@ -37,22 +37,22 @@
         <p>Start with Codex at High for routine fixes, tests and scoped refactors. Escalate when the task spans repos or the first patch misses the root cause.</p>
         <a href="#coding">See coding results <span aria-hidden="true">↓</span></a>
       </article>
-      <article class="pick" style="--accent: #216b9d">
+      <article class="pick" style="--accent: #a64c24">
         <p class="eyebrow">02 / Hard implementation</p>
-        <h2>GPT‑6.3 Astra</h2>
-        <p>Use it for migrations, ambiguous bugs and long terminal sessions. Try High first; reserve Max for difficult failures where the added spend is justified.</p>
+        <h2>Claude Opus 5.6</h2>
+        <p>Try Xhigh in Claude Code for complex repo changes. It matches Max’s rounded coding score at $3.11 vs. $10.92 per task. Try GPT‑6.3 Astra at High in Codex when turnaround matters more.</p>
         <a href="#coding">Compare agent setups <span aria-hidden="true">↓</span></a>
       </article>
       <article class="pick" style="--accent: #a64c24">
         <p class="eyebrow">03 / Written analysis</p>
         <h2>Claude Sonnet 5.5</h2>
-        <p>Start here for design docs, review notes and decision memos. Ask for citations, assumptions and counterarguments, then check the claims that drive the decision.</p>
+        <p>Start here for design docs and decision memos. Sonnet 5.5 still leads AA‑Briefcase despite Sonnet 5.6’s higher general score. Ask for citations and check the claims that drive the decision.</p>
         <a href="#analysis">See analysis evidence <span aria-hidden="true">↓</span></a>
       </article>
-      <article class="pick" style="--accent: #137766">
+      <article class="pick" style="--accent: #89456a">
         <p class="eyebrow">04 / Repo or evidence sweep</p>
-        <h2>Gemini 4 Neon</h2>
-        <p>Try it for repo Q&amp;A and large evidence bundles. For high-volume work, compare Gemini Helium, DeepSeek Flash 1214 and Muse Ember 1.1 on your own tasks.</p>
+        <h2>SubQ Savant 1.5</h2>
+        <p>Try it first for repo Q&amp;A: it scored 74 in Claude Code. For a workflow that needs both repository answers and code edits, compare it with Gemini 4 Neon, which scored higher on implementation.</p>
         <a href="#compare">Compare price and score <span aria-hidden="true">↓</span></a>
       </article>
     </section>
@@ -127,10 +127,14 @@
           <tbody>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-copilot-cli">GitHub Copilot · Copilot Fusion</a><small>Max · multi-model routing</small></th><td>60</td><td>46</td><td>71</td><td>63</td><td>$4.13</td><td>29.8m</td></tr>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/perplexity-cli-vs-copilot-cli">Perplexity CLI · Gemini 4 Carbon + Claude Opus 5.5</a><small>Carbon High · Opus Max as critic</small></th><td>60</td><td>46</td><td>68</td><td>67</td><td>$10.92</td><td>58.7m</td></tr>
+            <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code">Claude Code · Claude Opus 5.6</a><small>Xhigh · Default Fallback</small></th><td>60</td><td>55</td><td>67</td><td>58</td><td>$3.11</td><td>24.3m</td></tr>
+            <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code">Claude Code · Claude Opus 5.6</a><small>Max · Default Fallback</small></th><td>60</td><td>53</td><td>69</td><td>58</td><td>$10.92</td><td>1.1h</td></tr>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-claude-code">Antigravity CLI · Gemini 4 Neon</a><small>Xhigh</small></th><td>59</td><td>43</td><td>65</td><td>68</td><td>$6.86</td><td>30.5m</td></tr>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-claude-code">Claude Code · Claude Fable 5.2</a><small>Xhigh · Default Fallback</small></th><td>58</td><td>49</td><td>64</td><td>62</td><td>$15.47</td><td>53.3m</td></tr>
+            <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code">Claude Code · Claude Sonnet 5.6</a><small>Xhigh · Default Fallback</small></th><td>57</td><td>51</td><td>65</td><td>56</td><td>$1.68</td><td>24.1m</td></tr>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-deepseek-harness">Codex · GPT‑6.3 Astra</a><small>Max</small></th><td>55</td><td>45</td><td>66</td><td>55</td><td>$6.20</td><td>22.7m</td></tr>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-deepseek-harness">Codex · GPT‑6.3 Astra</a><small>High</small></th><td>54</td><td>44</td><td>67</td><td>50</td><td>$2.15</td><td>10.5m</td></tr>
+            <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code">Claude Code · SubQ Savant 1.5</a><small>Max</small></th><td>51</td><td>31</td><td>49</td><td>74</td><td>$0.50</td><td>31.8m</td></tr>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-kimi-code-cli">Codex · GPT‑6.2 Sol</a><small>Xhigh</small></th><td>50</td><td>40</td><td>58</td><td>51</td><td>$0.90</td><td>12.6m</td></tr>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-codex">Antigravity CLI · Gemini Helium</a><small>Xhigh</small></th><td>50</td><td>40</td><td>60</td><td>51</td><td>$1.72</td><td>15.7m</td></tr>
             <tr><th scope="row"><a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-deepseek-harness">DeepSeek Harness · V4.1 Flash 1214</a><small>Max</small></th><td>49</td><td>29</td><td>54</td><td>63</td><td>$0.43</td><td>19.4m</td></tr>
@@ -159,9 +163,9 @@
         <a class="source-link" href="https://artificialanalysis.ai/evaluations/aa-briefcase">AA‑Briefcase v1.1 ↗</a>
       </div>
       <div class="analysis-grid">
-        <article><h3>Design docs and stakeholder memos</h3><p><strong>Claude Sonnet 5.5 (Max)</strong> scored about <strong>1,800 Elo</strong> on AA‑Briefcase, which combines analytical quality, presentation and rubric performance. For a slide deck or visual report, also test <a href="https://artificialanalysis.ai/articles/gemini-helium">Gemini Helium (Xhigh)</a>, which led the presentation subscore in AA’s launch evaluation.</p></article>
+        <article><h3>Design docs and stakeholder memos</h3><p><strong>Claude Sonnet 5.5 (Max)</strong> scored <strong>1,804 Elo</strong> on <a href="https://artificialanalysis.ai/evaluations/aa-briefcase">AA‑Briefcase</a>, ahead of Opus 5.6 (1,758) and Sonnet 5.6 (1,732) at Max. For a slide deck or visual report, also test <a href="https://artificialanalysis.ai/articles/gemini-helium">Gemini Helium (Xhigh)</a>, which led the presentation subscore in AA’s launch evaluation.</p></article>
         <article><h3>Technical investigations with tools</h3><p><strong>GPT‑6.3 Astra (Max)</strong> scored <strong>83%</strong> on <a href="https://artificialanalysis.ai/models/comparisons/claude-sonnet-5-5-vs-gpt-6-3-astra">AA’s Terminal-Bench-Science</a>. Use it for investigations that combine code, reproducible experiments and source evidence. Ask for commands, observations and what would disprove the conclusion.</p></article>
-        <article><h3>High-stakes architecture decisions</h3><p>Get an independent critique from <strong>Claude Fable 5.2</strong> or <strong>Gemini 4 Neon</strong>. Fable leads this shortlist’s v5.1 index at 62, but costs $32.63 per benchmark task versus Astra’s $8.06. Pay for the second pass when a wrong call is expensive to unwind.</p></article>
+        <article><h3>High-stakes architecture decisions</h3><p>Try <strong>Claude Opus 5.6 (Xhigh)</strong> for a second opinion on an Astra or Gemini draft. In <a href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6">AA’s launch evaluation</a>, it matched Fable 5.2 (Max) at 62 for $3.35 vs. $32.63 per Intelligence Index task. Opus 5.6 (Max) leads the same index at 65 for $11.56 per task.</p></article>
       </div>
       <aside class="callout">
         <strong>Test a cheaper model on routine queries.</strong>
@@ -179,6 +183,9 @@
         <a class="source-link" href="https://artificialanalysis.ai/changelog">AA changelog ↗</a>
       </div>
       <ul class="release-list">
+        <li><time datetime="2026-12-21">Dec 21</time><p><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Claude Opus 5.6 and Sonnet 5.6</a> launched at the same rates as their 5.5 counterparts: $4 / $20 and $2 / $10 per million input / output tokens, respectively. <a href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6">AA v5.1 scores at Max</a> rose from 55 to 65 for Opus and from 52 to 59 for Sonnet. Both are also in <a href="https://github.blog/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/">GitHub Copilot</a>. For Opus 5.6, check <a href="https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6#data-retention">data retention eligibility</a> before migrating sensitive workloads. Both 5.5 models <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">remain active on the Claude API</a>.</p></li>
+        <li><time datetime="2026-12-21">Dec 21</time><p><a href="https://subq.ai/subq-savant-1-5">SubQ Savant 1.5</a> launched with a 4M-token context window and $0.10 input / $0.50 output standard rates per million. The seven-day launch discount halves those rates. At Max it scored <a href="https://artificialanalysis.ai/models/subq-savant-1-5">37 on the Intelligence Index</a>; in Claude Code it scored <a href="https://artificialanalysis.ai/articles/subq-savant-1-5">51 overall and 74 on repo Q&amp;A</a>.</p></li>
+        <li><time datetime="2026-12-21">Dec 21</time><p>OpenAI introduced <a href="https://openai.com/index/voyager/">GPT‑Ada through Voyager</a>, with a separate <a href="https://github.blog/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/">private preview in GitHub Copilot</a>. No public API rate or comparable AA Intelligence Index score was available, so it stays off the chart.</p></li>
         <li><time datetime="2026-12-18">Dec 18</time><p><a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1">Artificial Analysis moved to Intelligence Index v5.1</a>, adding FrontierPhysics and updating AutomationBench-AA and GDP.pdf. The chart and task costs now use v5.1 throughout. Scores are about three points lower on average due to the benchmark revision.</p></li>
         <li><time datetime="2026-12-18">Dec 18</time><p><a href="https://ai.google.dev/gemini-api/docs/changelog#12-18-2026">Gemini Helium</a> became generally available at the same $1.50 input / $7.50 output per million as Hydrogen. At Xhigh, <a href="https://artificialanalysis.ai/articles/gemini-helium">AA measured 55 vs. 50</a> for Hydrogen on v5.1. Hydrogen remains listed in the Gemini API. Helium is also rolling out to <a href="https://github.blog/changelog/2026-12-18-gemini-helium-in-github-copilot/">usage-based GitHub Copilot plans</a> and is available through <a href="https://docs.perplexity.ai/docs/resources/changelog#:~:text=Gemini%20Helium%20on%20the%20Agent%20API%20and%20Orchestrator%20API">Perplexity’s Agent and Orchestrator APIs</a> at the same token rates.</p></li>
         <li><time datetime="2026-12-18">Dec 18</time><p><a href="https://github.blog/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/">GitHub Copilot retired Kimi K3 and MAI-Code-1.1-Flash</a> across its clients. GitHub recommends Kimi K3.1 Pro and MAI Code 2 Flash, respectively.</p></li>
